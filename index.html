@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>секрет</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2d0015, #5c0029);
+            min-height: 100vh;
+            color: #ffccd5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .warning {
+            background: rgba(255, 0, 0, 0.2);
+            border: 3px solid #ff3366;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            font-size: 1.2rem;
+        }
+
+        .container {
+            background: rgba(45, 0, 21, 0.9);
+            border-radius: 25px;
+            padding: 40px;
+            border: 5px solid #ff6699;
+            box-shadow: 0 0 40px rgba(255, 102, 153, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #ff99cc;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #800040;
+        }
+
+        .big-button {
+            background: linear-gradient(to bottom, #ff0066, #cc0052);
+            color: white;
+            border: none;
+            padding: 25px 70px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .big-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to bottom, #ff3385, #cc0052);
+        }
+
+        .pixel-art {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .pixel-figure {
+            width: 120px;
+            height: 180px;
+            position: relative;
+            image-rendering: pixelated;
+        }
+
+        .curvy-silhouette {
+            width: 120px;
+            height: 180px;
+            background: linear-gradient(to bottom, #ff99cc, #ff6699);
+            border-radius: 60px 60px 70px 70px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .curvy-silhouette:before,
+        .curvy-silhouette:after {
+            content: '';
+            position: absolute;
+            background: #ff3366;
+            border-radius: 50%;
+        }
+
+        .curvy-silhouette:before {
+            width: 50px;
+            height: 50px;
+            top: 60px;
+            left: 20px;
+            box-shadow: 35px 0 0 #ff3366;
+        }
+
+        .heart-pixel {
+            font-size: 4rem;
+            color: #ff3366;
+            animation: heartbeat 1.5s infinite;
+            margin: 20px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .message {
+            font-size: 2.5rem;
+            color: #ffcc00;
+            background: rgba(128, 0, 64, 0.5);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border: 4px dashed #ff9900;
+            line-height: 1.4;
+        }
+
+        .playful-text {
+            font-size: 1.5rem;
+            color: #ffb3c6;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .flirt-button {
+            background: linear-gradient(to right, #ff3366, #ff6699);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s;
+        }
+
+        .flirt-button:hover {
+            transform: rotate(-5deg) scale(1.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .teasing-text {
+            font-size: 1.3rem;
+            color: #ff80b3;
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 51, 102, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid #ff3366;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <h1>ЗАПРЕТНАЯ КНОПКА</h1>
+        <p class="playful-text">Говорят, за этой кнопкой скрывается нечто... округлое и приятное...</p>
+        <button id="mainButton" class="big-button">НАЖМИ МЕНЯ</button>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <h1>ОГО! ВЫ ПРОШЛИ!</h1>
+        <p class="playful-text">Ваша награда - коллекция пиксельных красавиц:</p>
+        
+        <div class="pixel-art">
+            <div class="pixel-figure">
+                <div class="curvy-silhouette"></div>
+            </div>
+            <div class="pixel-figure">
+                <div class="curvy-silhouette" style="background: linear-gradient(to bottom, #ffb3d9, #ff80bf);"></div>
+            </div>
+            <div class="pixel-figure">
+                <div class="curvy-silhouette" style="background: linear-gradient(to bottom, #ffccdd, #ff99bb);"></div>
+            </div>
+        </div>
+
+        <div class="heart-pixel">❤️</div>
+
+        <div class="message">
+            У ТЕБЯ САМЫЕ ВОСХИТИТЕЛЬНЫЕ<br>СИСЕЧКИ ВО ВСЕЛЕННОЙ! ✨
+        </div>
+
+        <p class="playful-text">Пиксельные леди аплодируют твоему вкусу!</p>
+        
+        <button id="flirtButton" class="flirt-button">Хочу ещё комплиментов! 😘</button>
+        <button id="backButton" class="big-button" style="font-size: 1.8rem; padding: 15px 30px;">
+            Вернуться к тайне
+        </button>
+
+        <div class="teasing-text">
+            P.S. Настоящие формы ещё прекраснее, но это наши пиксельные версии-фантазии!
+        </div>
+    </div>
+
+    <script>
+        const mainButton = document.getElementById('mainButton');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const flirtButton = document.getElementById('flirtButton');
+        const backButton = document.getElementById('backButton');
+
+        // Подтверждение возраста
+        mainButton.addEventListener('click', () => {
+            const isAdult = confirm("Вам есть 18 лет?\n\nЭтот контент содержит игривые намёки для взрослой аудитории.");
+            
+            if (isAdult) {
+                // Анимация перехода
+                page1.style.opacity = '0';
+                page1.style.transform = 'scale(0.9)';
+                
+                setTimeout(() => {
+                    page1.classList.add('hidden');
+                    page2.classList.remove('hidden');
+                    page2.style.opacity = '0';
+                    page2.style.transform = 'scale(0.9)';
+                    
+                    // Плавное появление
+                    setTimeout(() => {
+                        page2.style.transition = 'all 0.5s';
+                        page2.style.opacity = '1';
+                        page2.style.transform = 'scale(1)';
+                    }, 50);
+                }, 300);
+                
+                // Весёлый звук
+                try {
+                    const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3');
+                    audio.volume = 0.3;
+                    audio.play();
+                } catch (e) {}
+            } else {
+                alert("Возвращайтесь, когда подрастёте! 👶");
+            }
+        });
+
+        // Кнопка флирта
+        const compliments = [
+            "Твои изгибы - произведение искусства! 🎨",
+            "Где ты такая прекрасная взялась? 😍",
+            "Твои формы сводят пиксели с ума! 🤯",
+            "Такой красоты вселенная ещё не видела! 🌌",
+            "Ты - сама соблазнительность! 😘",
+            "Даже пиксели краснеют глядя на тебя! 🔴",
+            "Твои прелести лучше любых смайликов! 👌"
+        ];
+
+        flirtButton.addEventListener('click', () => {
+            const randomCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+            flirtButton.textContent = randomCompliment;
+            flirtButton.style.background = 'linear-gradient(to right, #ff0066, #ff3399)';
+            
+            // Анимация
+            flirtButton.style.transform = 'rotate(5deg) scale(1.1)';
+            setTimeout(() => {
+                flirtButton.style.transform = '';
+            }, 300);
+            
+            // Восстановление кнопки через 2 секунды
+            setTimeout(() => {
+                flirtButton.textContent = 'Хочу ещё комплиментов!';
+                flirtButton.style.background = 'linear-gradient(to right, #ff3366, #ff6699)';
+            }, 2000);
+        });
+
+        // Кнопка возврата
+        backButton.addEventListener('click', () => {
+            page2.style.opacity = '0';
+            page2.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                page2.classList.add('hidden');
+                page1.classList.remove('hidden');
+                page1.style.transition = 'all 0.5s';
+                page1.style.opacity = '1';
+                page1.style.transform = 'scale(1)';
+            }, 300);
+        });
+
+        // Случайные движения пиксельных фигур
+        const figures = document.querySelectorAll('.curvy-silhouette');
+        setInterval(() => {
+            figures.forEach(fig => {
+                if (Math.random() > 0.7) {
+                    fig.style.transform = `scale(${0.95 + Math.random() * 0.1})`;
+                    setTimeout(() => {
+                        fig.style.transform = '';
+                    }, 500);
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>
